@@ -1382,6 +1382,8 @@ class CommerceService:
     # Orders, Tracking, Cancellation, Simulator
     # ------------------------------------------------------------------
     def list_orders(self, user: Dict[str, Any], limit: int = 20) -> List[Dict[str, Any]]:
+        # Ensure order lifecycle progresses even on serverless hosts that throttle background threads
+        self.tick_simulator()
         with self.db.connection(write=False) as conn:
             rows = conn.execute(
                 "SELECT * FROM orders WHERE user_id = ? ORDER BY created_at DESC LIMIT ?",
@@ -1390,6 +1392,7 @@ class CommerceService:
         return [self._serialize_order(r) for r in rows]
 
     def track_order(self, user: Dict[str, Any], order_id: str) -> Dict[str, Any]:
+        self.tick_simulator()
         oid = (order_id or "").strip().upper()
         with self.db.connection(write=False) as conn:
             row = conn.execute("SELECT * FROM orders WHERE UPPER(id) = ?", (oid,)).fetchone()
