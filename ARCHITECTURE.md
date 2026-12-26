@@ -90,4 +90,28 @@ PLACED --(10s)--> ACCEPTED --(18s)--> PREPARING --(24s)--> OUT_FOR_DELIVERY --(2
    +---- cancel -----+   (blocked once PREPARING+)
 ```
 
-SQLite WAL mode + Python `RLock` + `BEGIN IMMEDIATE` serialize write transactions safely across the HTTP threads and the `OrderSimulator` daemon. State transitions publish immediately to `EventBroker`, which streams Server-Sent Events to subscribed web clients (`/api/events`) and group order participants (`/api/groups/<code>/events`).
+SQLite WAL mode + Python `RLock` + `BEGIN IMMEDIATE` serialize write transactions safely across the HTTP threads and the `OrderSimulator` daemon. `list_orders` and `track_order` also call `tick_simulator()` lazily so lifecycle transitions advance even when serverless hosts throttle background CPU. State transitions publish immediately to `EventBroker`, which streams Server-Sent Events to subscribed web clients (`/api/events`) and group order participants (`/api/groups/<code>/events`).
+
+## Data Model (SQLite WAL)
+
+| Table | Purpose | Key Constraints / Fields |
+| --- | --- | --- |
+| `users` | Account & safety profile | `id`, unique `email`, salted PBKDF2 `password_hash`, `city`, `address`, `lat`/`lng`, `diet`, `allergens_json`, `default_budget` |
+| `auth_tokens` | Per-user Bearer tokens | SHA-256 `token_hash` PK, `user_id` FK, `expires_at` (never stores raw tokens) |
+| `restaurants` | Seeded kitchens (`R001`–`R120`) | `id` PK, `is_open`, `open_hours`, `description_raw`, `description_safe`, `injection_detected`, `injection_flags_json` |
+| `dishes` | Seeded menu (`D0001`–`D3000`) | `id` PK, `restaurant_id` FK, `veg_type`, `jain_friendly`, `spice_level` (`0–5`), `allergens_json`, `price`, `prep_minutes` |
+| `cart_items` | Isolated user carts | Composite PK `(user_id, dish_id)`, single-restaurant enforcement, `CHECK(quantity > 0)` |
+| `order_confirmations` | Server-side checkout tokens | `id` (`cnf_*`), `user_id`, SHA-256 `cart_hash`, `total`, `delivery_instructions`, `requires_high_value_confirm`, `expires_at`, `consumed_at` |
+| `orders` | Order records & timeline | `id` (`ORD-*`), `user_id`, `status`, `items_json`, `total`, `eta_minutes`, `delivery_instructions`, `status_history_json`, `group_code` |
+| `conversations` | Multi-turn Genie state | `id`, `user_id`, `messages_json`, `state_json` (stores `pending_confirmation`) |
+| `mcp_sessions` | Active MCP sessions | `id` (`Mcp-Session-Id`), `user_id`, `protocol_version`, `last_seen_at` |
+| `group_orders` / `group_members` / `group_items` | Shared table orders | `code` (`GRP-*`), per-member `diet`/`allergens_json`, per-member guardrail checks |
+| `audit_log` | Security & guardrail trail | `user_id`, `event_type`, `tool_name`, `detail_json`, `created_at` |
+
+## Trade-offs & Limitations
+
+- **SQLite vs. Postgres**: Zero-dependency SQLite in WAL mode gives instant local runs, zero setup friction, and atomic `BEGIN IMMEDIATE` transactions, at the cost of ephemeral per-instance storage on Cloud Run (`--max-instances=1` or migrating to Postgres/Neon is recommended for multi-instance production).
+- **Zero-dependency stdlib server vs. FastAPI / official MCP SDK**: Eliminated package-install friction across Python 3.9+ while implementing the exact Streamable HTTP MCP JSON-RPC contract (`initialize`, `tools/list`, `tools/call`, `resources/*`, `prompts/*`, `Mcp-Session-Id`, SSE).
+- **Chunked SSE replies vs. upstream LLM streaming**: `agent.py` completes Gemini's tool-calling round-trip before streaming word chunks over SSE so tool traces, preview cards, and final text stay cleanly synchronized; upstream token-by-token streaming would further lower time-to-first-token.
+- **Deterministic enrichment**: Weather context, delivery-partner identities, and city plates are deterministically synthesized from restaurant/order IDs rather than external paid APIs.
+- **Injection defense**: Regex-based ingest sanitization catches known prompt-injection patterns in vendor data, while true security relies on hard code-level enforcement (`confirmation_id`, allergen/diet blocking, and profile-sourced delivery addresses) rather than sanitization alone.

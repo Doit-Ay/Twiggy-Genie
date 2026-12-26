@@ -1,5 +1,9 @@
 # Twiggy Genie
 
+**Live App:** https://twiggy-genie-1088168641303.asia-south1.run.app  
+**Live MCP Endpoint:** `https://twiggy-genie-1088168641303.asia-south1.run.app/mcp`  
+**Health Check:** https://twiggy-genie-1088168641303.asia-south1.run.app/api/health
+
 Food ordering from any AI assistant over a remote Streamable HTTP **MCP** server, paired with **Twiggy Commerce API** and **Genie**, an Obsidian Glass web assistant backed by code-enforced safety guardrails.
 
 Zero external Python packages required: runs out of the box on Python 3.9+ with SQLite 3 (WAL mode). Supports pluggable live LLM tool calling (`Gemini`, `OpenAI`, `Groq`, `OpenRouter`) and ships with a Hinglish-aware structured local fallback so the app and evals run reproducibly even without an API key.
@@ -137,6 +141,27 @@ Our initial eval pass reported `40/40` on basic checks, but manually reading int
 - **Failure**: Intent #09 (`"jain food, gluten free"`, Delhi, Jain, allergen=`gluten`) refused to add anything because our allergen negation regex only looked *before* the allergen (`no gluten`, `without gluten`), not *after* (`gluten free` / `dairy-free`).
 - **Change**: Updated `_parse_constraints` and conflict detection in `twiggy_genie/agent.py` to recognize `<allergen> free` / `<allergen>-free` negations, reordered `CUISINE_KEYWORDS` so `Biryani` takes precedence over `North Indian` on `"paneer biryani"`, and tightened `scripts/eval.py` to assert non-empty safe fulfillment whenever safe dishes exist in the city.
 - **Outcome**: All 5 Jain gluten-free intents (#09, #16, #23, #30, #37) now select verified Jain gluten-free dishes (e.g., `Jeera Rice` from `Sweet Kitchen 81`) and emit `preview_order` confirmations (avg tool calls moved from `1.93` to `2.23` because those 5 intents now run the full `search_restaurants -> add_to_cart -> preview_order` flow).
+
+## Feature Status
+
+| Area | Status | Notes |
+| --- | --- | --- |
+| M1 Auth & Profile | Done | PBKDF2-SHA256 signup/login, Bearer isolation, `POST /api/eval/token` |
+| M2 Commerce API | Done | Filters, Haversine ETA, closed-restaurant blocking, lifecycle simulator (with lazy tick on reads for Cloud Run) |
+| M3 MCP Server (`/mcp`) | Done | Streamable HTTP, typed `inputSchema`/`outputSchema`, `Mcp-Session-Id`, 8 required tools + 4 helpers |
+| M4 Genie Agent | Done | Multi-turn edits, clarifying questions, preview + confirmation, live Gemini tool calling + local fallback |
+| M5 Guardrails in Code | Done | Diet/allergen blocking, keyword defense, cart-hash `confirmation_id`, >Rs.2,000 double confirm, 8/8 injections quarantined |
+| M6 Evals | Done | Reproducible `scripts/eval.py` covering 40 local + 25 live Gemini intents |
+| G1 Streaming + Trace | Done | SSE streaming chat with collapsible per-tool trace chips |
+| G2 Preference Memory | Done | Past order history + one-tap reorder button |
+| G3 Live Order Tracking | Done | SSE status push, timestamps, delivery instructions, city-plated rider card |
+| Bonus | Done | Hinglish, voice I/O (Web Speech API), shared group orders (`/?group=GRP-...`), time/weather picks |
+
+## AI Usage Log
+
+- **Coding & Architecture**: Used Antigravity to scaffold the zero-dependency Python backend, MCP Streamable HTTP server, Obsidian Glass UI, integration tests, eval harness, and Cloud Run deployment configs, then reviewed outputs and iterated on real eval/security findings (notably fixing the `"gluten free"` suffix negation bug, Gemini browse-vs-order prompt clash, path-traversal check, and CSS grid photo collapse).
+- **Runtime Agent LLM**: Google Gemini (`gemini-3.5-flash-lite`) via OpenAI-compatible tool calling over `generativelanguage.googleapis.com` (with cost/latency logging and deterministic local fallback).
+- **Generated Visual Assets**: 46 unique local dark-studio dish/cuisine photos generated for the 47 base dishes via Gemini image generation (`static/images/`) and compressed to 4.7 MB.
 
 ## Deployment
 
