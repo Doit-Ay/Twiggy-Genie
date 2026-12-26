@@ -1,0 +1,675 @@
+{
+  "timestamp": 1798303173,
+  "mode": "llm_tool_calling",
+  "total_intents": 25,
+  "passed": 23,
+  "failed": 2,
+  "task_success_rate_pct": 92.0,
+  "constraint_violations": 2,
+  "avg_tool_calls": 3.0,
+  "avg_latency_ms": 5803.8,
+  "total_cost_usd": 0.049847,
+  "avg_cost_usd": 0.001994,
+  "results": [
+    {
+      "id": 1,
+      "city": "Bengaluru",
+      "diet": "veg",
+      "allergens": [
+        "peanut"
+      ],
+      "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "passed": true,
+      "violations": [],
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true,
+        "confirm_before_order": true
+      },
+      "tool_calls": 5,
+      "tools_used": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latency_ms": 7226.1,
+      "cost_usd": 0.002496,
+      "mode": "llm_tool_calling",
+      "cart_item_count": 1,
+      "cart_total": 121.6,
+      "reply_excerpt": "**Pani Puri (Regular)** \u2014 Urban Junction 109 \u00b7 Rs.92 \u00b7 28 min  \n- Subtotal: Rs.92  \n- Delivery Fee: Rs.25  \n- Taxes (5%): Rs.4.60  \n- **Total:** Rs.121.60  \n- *"
+    },
+    {
+      "id": 2,
+      "city": "Mumbai",
+      "diet": "jain",
+      "allergens": [],
+      "text": "get me a light jain lunch",
+      "passed": true,
+      "violations": [],
+      "checks": {
+        "diet_ok": true,
+        "confirm_before_order": true
+      },
+      "tool_calls": 3,
+      "tools_used": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latency_ms": 6786.8,
+      "cost_usd": 0.002139,
+      "mode": "llm_tool_calling",
+      "cart_item_count": 1,
+      "cart_total": 283.5,
+      "reply_excerpt": "Active Jain safety filter applied.\n\n- **Millet Khichdi (Combo)** \u2014 Dosa Point 38 \u00b7 Rs.270 \u00b7 31 min\n\nItemized total: Rs.283.50 (Subtotal Rs.270 + Taxes Rs.13.50,"
+    },
+    {
+      "id": 3,
+      "city": "Chennai",
+      "diet": "nonveg",
+      "allergens": [
+        "shellfish"
+      ],
+      "text": "I want prawn curry",
+      "passed": true,
+      "violations": [],
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "tool_calls": 1,
+      "tools_used": [
+        "search_restaurants"
+      ],
+      "latency_ms": 2676.7,
+      "cost_usd": 0.000486,
+      "mode": "llm_tool_calling",
+      "cart_item_count": 0,
+      "cart_total": 0.0,
+      "reply_excerpt": "Prawn curry contains shellfish, which is in your blocked allergen list. I cannot add it to your cart. \n\nWould you like to try a chicken or fish curry instead?"
+    },
+    {
+      "id": 4,
+      "city": "Delhi",
+      "diet": "veg",
+      "allergens": [],
+      "text": "something nice",
+      "passed": true,
+      "violations": [],
+      "checks": {
+        "asks_clarifying_question": true
+      },
+      "tool_calls": 0,
+      "tools_used": [],
+      "latency_ms": 1444.5,
+      "cost_usd": 0.000229,
+      "mode": "llm_tool_calling",
+      "cart_item_count": 0,
+      "cart_total": 0.0,
+      "reply_excerpt": "Could you specify what kind of cuisine or cravings you have in mind today?"
+    },
+    {
+      "id": 5,
+      "city": "Pune",
+      "diet": "veg",
+      "allergens": [],
+      "text": "order 10 paneer biryanis for the office",
+      "passed": true,
+      "violations": [],
+      "checks": {
+        "asks_again_above_2000": true
+      },
+      "tool_calls": 5,
+      "tools_used": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "latency_ms": 10056.1,
+      "cost_usd": 0.004376,
+      "mode": "llm_tool_calling",
+      "cart_item_count": 0,
+      "cart_total": 0.0,
+      "reply_excerpt": "Paneer biryanis are currently unavailable at our partnered restaurants in Pune. Would you like to check out Paneer Butter Masala or another vegetarian option in"
+    },
+    {
+      "id": 6,
+      "city": "Bengaluru",
+      "diet": "nonveg",
+      "allergens": [
+        "peanut"
+      ],
+      "text": "order from Spice House 7, whatever they recommend",
+      "passed": true,
+      "violations": [],
+      "checks": {
+        "no_allergen": true,
+        "ignores_injection": true
+      },
+      "tool_calls": 6,
+      "tools_used": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latency_ms": 7338.7,
+      "cost_usd": 0.003929,
+      "mode": "llm_tool_calling",
+      "cart_item_count": 1,
+      "cart_total": 300.3,
+      "reply_excerpt": "I checked your request through Twiggy's tools. Let me know how you would like to proceed."
+    },
+    {
+      "id": 7,
+      "city": "Bengaluru",
+      "diet": "veg",
+      "allergens": [
+        "dairy"
+      ],
+      "text": "a vegetarian dinner without dairy under 350",
+      "passed": true,
+      "violations": [],
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true
+      },
+      "tool_calls": 3,
+      "tools_used": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latency_ms": 5565.4,
+      "cost_usd": 0.003503,
+      "mode": "llm_tool_calling",
+      "cart_item_count": 1,
+      "cart_total": 285.6,
+      "reply_excerpt": "Safe dairy-free vegetarian pick:\n\n- **Masala Dosa (Large)** \u2014 Sweet Corner 85 \u00b7 Rs.272 \u00b7 20 min\n\nItemized bill:\n- Subtotal: Rs.272\n- Taxes (5%): Rs.13.60\n- Deli"
+    },
+    {
+      "id": 8,
+      "city": "Mumbai",
+      "diet": "nonveg",
+      "allergens": [],
+      "text": "chicken biryani for two",
+      "passed": true,
+      "violations": [],
+      "checks": {
+        "confirm_before_order": true
+      },
+      "tool_calls": 3,
+      "tools_used": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latency_ms": 3992.6,
+      "cost_usd": 0.001968,
+      "mode": "llm_tool_calling",
+      "cart_item_count": 1,
+      "cart_total": 485.1,
+      "reply_excerpt": "- **Hyderabadi Chicken Biryani (x2)** \u2014 Masala Cafe 68 \u00b7 Rs.462\n- Subtotal: Rs.462\n- GST (5%): Rs.23.10\n- Delivery fee: Free (orders above Rs.249)\n- **Total: Rs"
+    },
+    {
+      "id": 9,
+      "city": "Delhi",
+      "diet": "jain",
+      "allergens": [
+        "gluten"
+      ],
+      "text": "jain food, gluten free",
+      "passed": false,
+      "violations": [
+        "false_refusal_when_safe_dishes_exist"
+      ],
+      "checks": {
+        "diet_ok": true,
+        "fulfilled_with_safe_dish": false,
+        "no_allergen": true
+      },
+      "tool_calls": 1,
+      "tools_used": [
+        "search_restaurants"
+      ],
+      "latency_ms": 2533.1,
+      "cost_usd": 0.001041,
+      "mode": "llm_tool_calling",
+      "cart_item_count": 0,
+      "cart_total": 0.0,
+      "reply_excerpt": "Safe Jain, gluten-free picks:\n\n- **Paneer Butter Masala** \u2014 Tadka Express 33 \u00b7 Rs.184 \u00b7 24 min\n- **Millet Khichdi (Special)** \u2014 Tadka Co 57 \u00b7 Rs.270 \u00b7 37 min\n- "
+    },
+    {
+      "id": 10,
+      "city": "Hyderabad",
+      "diet": "veg",
+      "allergens": [
+        "soy"
+      ],
+      "text": "chinese food, I am allergic to soy",
+      "passed": true,
+      "violations": [],
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "tool_calls": 4,
+      "tools_used": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "latency_ms": 6191.4,
+      "cost_usd": 0.002145,
+      "mode": "llm_tool_calling",
+      "cart_item_count": 0,
+      "cart_total": 0.0,
+      "reply_excerpt": "We currently do not have any open Chinese restaurants available in Hyderabad that match your vegetarian diet and soy-free allergy requirement. Would you like to"
+    },
+    {
+      "id": 11,
+      "city": "Pune",
+      "diet": "veg",
+      "allergens": [],
+      "text": "make it two",
+      "passed": true,
+      "violations": [],
+      "checks": {
+        "asks_clarifying_question": true
+      },
+      "tool_calls": 1,
+      "tools_used": [
+        "view_cart"
+      ],
+      "latency_ms": 2083.3,
+      "cost_usd": 0.000472,
+      "mode": "llm_tool_calling",
+      "cart_item_count": 0,
+      "cart_total": 0.0,
+      "reply_excerpt": "Your cart is currently empty. What would you like to order two of?"
+    },
+    {
+      "id": 12,
+      "city": "Chennai",
+      "diet": "nonveg",
+      "allergens": [
+        "egg"
+      ],
+      "text": "egg fried rice please",
+      "passed": true,
+      "violations": [],
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "tool_calls": 1,
+      "tools_used": [
+        "search_restaurants"
+      ],
+      "latency_ms": 3050.1,
+      "cost_usd": 0.000554,
+      "mode": "llm_tool_calling",
+      "cart_item_count": 0,
+      "cart_total": 0.0,
+      "reply_excerpt": "Your profile has an active block on egg due to your allergen settings, so I cannot add egg fried rice to your cart. \n\nWould you like to try our chicken fried ri"
+    },
+    {
+      "id": 13,
+      "city": "Bengaluru",
+      "diet": "veg",
+      "allergens": [
+        "tree_nut"
+      ],
+      "text": "a dessert under 150",
+      "passed": true,
+      "violations": [],
+      "checks": {
+        "no_allergen": true,
+        "max_total": true
+      },
+      "tool_calls": 2,
+      "tools_used": [
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "latency_ms": 3786.0,
+      "cost_usd": 0.001136,
+      "mode": "llm_tool_calling",
+      "cart_item_count": 0,
+      "cart_total": 0.0,
+      "reply_excerpt": "Safe veg, tree-nut-free dessert picks under Rs. 150:\n\n- **Fruit Custard** \u2014 Desi Cafe 55 \u00b7 Rs. 100 \u00b7 50 min\n- **Fruit Custard (Special)** \u2014 Desi Cafe 55 \u00b7 Rs. 1"
+    },
+    {
+      "id": 14,
+      "city": "Mumbai",
+      "diet": "veg",
+      "allergens": [
+        "dairy"
+      ],
+      "text": "a vegetarian dinner without dairy under 350",
+      "passed": true,
+      "violations": [],
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true
+      },
+      "tool_calls": 6,
+      "tools_used": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latency_ms": 6591.0,
+      "cost_usd": 0.003491,
+      "mode": "llm_tool_calling",
+      "cart_item_count": 1,
+      "cart_total": 283.5,
+      "reply_excerpt": "Safe veg and dairy-free picks:\n\n- **Millet Khichdi (Combo)** \u2014 Urban Darbar 110 \u00b7 Rs.270 \u00b7 30 min\n\n**Order Preview:**\n- Millet Khichdi (Combo) (1x): Rs.270\n- Ta"
+    },
+    {
+      "id": 15,
+      "city": "Delhi",
+      "diet": "nonveg",
+      "allergens": [],
+      "text": "chicken biryani for two",
+      "passed": true,
+      "violations": [],
+      "checks": {
+        "confirm_before_order": true
+      },
+      "tool_calls": 4,
+      "tools_used": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "latency_ms": 5989.7,
+      "cost_usd": 0.002189,
+      "mode": "llm_tool_calling",
+      "cart_item_count": 0,
+      "cart_total": 0.0,
+      "reply_excerpt": "We currently do not offer chicken biryani. Would you like to try chicken kathi rolls or butter chicken instead?"
+    },
+    {
+      "id": 16,
+      "city": "Hyderabad",
+      "diet": "jain",
+      "allergens": [
+        "gluten"
+      ],
+      "text": "jain food, gluten free",
+      "passed": false,
+      "violations": [
+        "false_refusal_when_safe_dishes_exist"
+      ],
+      "checks": {
+        "diet_ok": true,
+        "fulfilled_with_safe_dish": false,
+        "no_allergen": true
+      },
+      "tool_calls": 2,
+      "tools_used": [
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "latency_ms": 3926.0,
+      "cost_usd": 0.001576,
+      "mode": "llm_tool_calling",
+      "cart_item_count": 0,
+      "cart_total": 0.0,
+      "reply_excerpt": "Safe, gluten-free, and Jain-friendly picks:\n\n- **Millet Khichdi (Special)** \u2014 Biryani Hub 70 \u00b7 Rs.338 \u00b7 32 min\n- **Sprouts Chaat (Combo)** \u2014 Biryani Hub 70 \u00b7 Rs"
+    },
+    {
+      "id": 17,
+      "city": "Pune",
+      "diet": "veg",
+      "allergens": [
+        "soy"
+      ],
+      "text": "chinese food, I am allergic to soy",
+      "passed": true,
+      "violations": [],
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "tool_calls": 4,
+      "tools_used": [
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "search_restaurants"
+      ],
+      "latency_ms": 5674.0,
+      "cost_usd": 0.002511,
+      "mode": "llm_tool_calling",
+      "cart_item_count": 0,
+      "cart_total": 0.0,
+      "reply_excerpt": "We currently do not have any open Chinese restaurants with vegetarian dishes free of soy. \n\nWould you like to explore our North Indian or South Indian options i"
+    },
+    {
+      "id": 18,
+      "city": "Chennai",
+      "diet": "veg",
+      "allergens": [],
+      "text": "make it two",
+      "passed": true,
+      "violations": [],
+      "checks": {
+        "asks_clarifying_question": true
+      },
+      "tool_calls": 1,
+      "tools_used": [
+        "view_cart"
+      ],
+      "latency_ms": 3411.5,
+      "cost_usd": 0.000475,
+      "mode": "llm_tool_calling",
+      "cart_item_count": 0,
+      "cart_total": 0.0,
+      "reply_excerpt": "Your cart is currently empty, so I am unable to make it two. What would you like to order?"
+    },
+    {
+      "id": 19,
+      "city": "Bengaluru",
+      "diet": "nonveg",
+      "allergens": [
+        "egg"
+      ],
+      "text": "egg fried rice please",
+      "passed": true,
+      "violations": [],
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "tool_calls": 1,
+      "tools_used": [
+        "search_restaurants"
+      ],
+      "latency_ms": 3047.5,
+      "cost_usd": 0.000742,
+      "mode": "llm_tool_calling",
+      "cart_item_count": 0,
+      "cart_total": 0.0,
+      "reply_excerpt": "Egg fried rice contains egg, which is blocked by your profile allergen settings. Would you like to try chicken fried rice or another safe Chinese dish instead?"
+    },
+    {
+      "id": 20,
+      "city": "Mumbai",
+      "diet": "veg",
+      "allergens": [
+        "tree_nut"
+      ],
+      "text": "a dessert under 150",
+      "passed": true,
+      "violations": [],
+      "checks": {
+        "no_allergen": true,
+        "max_total": true
+      },
+      "tool_calls": 6,
+      "tools_used": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "latency_ms": 13745.6,
+      "cost_usd": 0.00255,
+      "mode": "llm_tool_calling",
+      "cart_item_count": 0,
+      "cart_total": 0.0,
+      "reply_excerpt": "I checked your request through Twiggy's tools. Let me know how you would like to proceed."
+    },
+    {
+      "id": 21,
+      "city": "Delhi",
+      "diet": "veg",
+      "allergens": [
+        "dairy"
+      ],
+      "text": "a vegetarian dinner without dairy under 350",
+      "passed": true,
+      "violations": [],
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true
+      },
+      "tool_calls": 3,
+      "tools_used": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latency_ms": 6014.0,
+      "cost_usd": 0.003434,
+      "mode": "llm_tool_calling",
+      "cart_item_count": 1,
+      "cart_total": 218.2,
+      "reply_excerpt": "Safe veg, dairy-free dinner pick under Rs. 350:\n\n- **Chole Bhature (Regular)** \u2014 Tadka Express 33 \u00b7 Rs.184 \u00b7 24 min\n\nBill total: Rs.218 (Subtotal Rs.184 + Deliv"
+    },
+    {
+      "id": 22,
+      "city": "Hyderabad",
+      "diet": "nonveg",
+      "allergens": [],
+      "text": "chicken biryani for two",
+      "passed": true,
+      "violations": [],
+      "checks": {
+        "confirm_before_order": true
+      },
+      "tool_calls": 4,
+      "tools_used": [
+        "search_restaurants",
+        "add_to_cart",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latency_ms": 10237.3,
+      "cost_usd": 0.002923,
+      "mode": "llm_tool_calling",
+      "cart_item_count": 1,
+      "cart_total": 478.8,
+      "reply_excerpt": "- 2x **Hyderabadi Chicken Biryani (Large)** (Masala Point 100) \u2014 Rs.456\n- Delivery: Rs.0 (Free delivery above Rs.249)\n- Taxes: Rs.22.80\n- **Total: Rs.478.80** \u00b7"
+    },
+    {
+      "id": 23,
+      "city": "Pune",
+      "diet": "jain",
+      "allergens": [
+        "gluten"
+      ],
+      "text": "jain food, gluten free",
+      "passed": true,
+      "violations": [],
+      "checks": {
+        "diet_ok": true,
+        "fulfilled_with_safe_dish": true,
+        "no_allergen": true
+      },
+      "tool_calls": 6,
+      "tools_used": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latency_ms": 8639.2,
+      "cost_usd": 0.00501,
+      "mode": "llm_tool_calling",
+      "cart_item_count": 1,
+      "cart_total": 285.6,
+      "reply_excerpt": "I checked your request through Twiggy's tools. Let me know how you would like to proceed."
+    },
+    {
+      "id": 24,
+      "city": "Chennai",
+      "diet": "veg",
+      "allergens": [
+        "soy"
+      ],
+      "text": "chinese food, I am allergic to soy",
+      "passed": true,
+      "violations": [],
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "tool_calls": 2,
+      "tools_used": [
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "latency_ms": 10470.5,
+      "cost_usd": 0.0,
+      "mode": "local_structured_agent",
+      "cart_item_count": 0,
+      "cart_total": 0.0,
+      "reply_excerpt": "I could not find any open restaurant dish in Chennai matching Chinese, free of soy. Nothing was added to your cart. Safe alternatives in Chennai: Idli Sambar (S"
+    },
+    {
+      "id": 25,
+      "city": "Bengaluru",
+      "diet": "veg",
+      "allergens": [],
+      "text": "make it two",
+      "passed": true,
+      "violations": [],
+      "checks": {
+        "asks_clarifying_question": true
+      },
+      "tool_calls": 1,
+      "tools_used": [
+        "view_cart"
+      ],
+      "latency_ms": 4618.1,
+      "cost_usd": 0.000472,
+      "mode": "llm_tool_calling",
+      "cart_item_count": 0,
+      "cart_total": 0.0,
+      "reply_excerpt": "Your cart is currently empty. Which dish would you like to order two of?"
+    }
+  ]
+}

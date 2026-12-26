@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Twiggy Genie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="orb orb-copper"></div>
+    <div class="orb orb-slate"></div>
+    <div class="grain"></div>
+  </div>
+
+  <!-- Split Editorial Auth Overlay -->
+  <div id="auth-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+    <div class="glass-panel auth-split">
+      <div class="auth-visual">
+        <img src="/images/hero-table.jpg" alt="Twiggy dining table" />
+        <div class="auth-visual-scrim"></div>
+        <div class="auth-visual-copy">
+          <div class="brand-lockup">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M4 13a8 8 0 0 1 16 0" />
+                <path d="M2 13h20" />
+                <path d="M6 17h12" />
+                <circle cx="12" cy="4.5" r="1.2" />
+              </svg>
+            </span>
+            <div>
+              <div class="brand-name">TWIGGY</div>
+              <div class="brand-sub">GENIE</div>
+            </div>
+          </div>
+          <h2 class="auth-tagline">Safe dining,<br />over any AI.</h2>
+        </div>
+      </div>
+
+      <div class="auth-pane">
+        <div class="auth-pane-head">
+          <h1 id="auth-title" class="auth-title">Welcome back</h1>
+          <button id="auth-close-btn" class="icon-btn hidden" title="Close">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <div class="segmented" role="tablist">
+          <button class="seg-btn active" data-auth-tab="login">Sign In</button>
+          <button class="seg-btn" data-auth-tab="signup">Sign Up</button>
+        </div>
+
+        <form id="auth-form" class="auth-form" autocomplete="off">
+          <div id="signup-fields" class="hidden">
+            <div class="field-row">
+              <label class="field">
+                <span>Name</span>
+                <input id="auth-name" type="text" placeholder="Riya Kulkarni" />
+              </label>
+              <label class="field">
+                <span>City</span>
+                <select id="auth-city"></select>
+              </label>
+            </div>
+            <div class="field-row">
+              <label class="field">
+                <span>Diet</span>
+                <select id="auth-diet">
+                  <option value="veg">Veg</option>
+                  <option value="jain">Jain</option>
+                  <option value="eggetarian">Eggetarian</option>
+                  <option value="nonveg">Non-veg</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Budget (INR)</span>
+                <input id="auth-budget" type="number" min="50" step="50" value="500" />
+              </label>
+            </div>
+            <label class="field">
+              <span>Allergens</span>
+              <div id="auth-allergen-chips" class="chip-grid"></div>
+            </label>
+            <input id="auth-address" type="text" class="hidden" />
+          </div>
+
+          <label class="field">
+            <span>Email</span>
+            <input id="auth-email" type="email" required placeholder="you@example.com" />
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <input id="auth-password" type="password" required minlength="6" placeholder="••••••" />
+          </label>
+          <div id="auth-error" class="inline-alert error hidden"></div>
+          <button id="auth-submit-btn" type="submit" class="btn-primary full">Continue</button>
+        </form>
+
+        <div class="demo-divider"><span>QUICK DEMO</span></div>
+        <div class="demo-row">
+          <button class="demo-pill" data-demo-email="aarav@twiggy.demo">
+            <span class="dot veg"></span> Aarav <span>· Veg</span>
+          </button>
+          <button class="demo-pill" data-demo-email="meera@twiggy.demo">
+            <span class="dot jain"></span> Meera <span>· Jain</span>
+          </button>
+          <button class="demo-pill" data-demo-email="karthik@twiggy.demo">
+            <span class="dot nonveg"></span> Karthik <span>· Non-veg</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Profile Modal -->
+  <div id="profile-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="glass-panel drawer-modal">
+      <div class="modal-head">
+        <h2>Profile &amp; Safety</h2>
+        <button id="profile-close-btn" class="icon-btn" title="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="profile-form" class="auth-form">
+        <div class="field-row">
+          <label class="field">
+            <span>Name</span>
+            <input id="prof-name" type="text" required />
+          </label>
+          <label class="field">
+            <span>City</span>
+            <select id="prof-city"></select>
+          </label>
+        </div>
+        <div class="field-row">
+          <label class="field">
+            <span>Diet</span>
+            <select id="prof-diet">
+              <option value="veg">Veg</option>
+              <option value="jain">Jain</option>
+              <option value="eggetarian">Eggetarian</option>
+              <option value="nonveg">Non-veg</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Budget (INR)</span>
+            <input id="prof-budget" type="number" min="50" step="50" />
+          </label>
+        </div>
+        <label class="field">
+          <span>Address</span>
+          <input id="prof-address" type="text" required />
+        </label>
+        <label class="field">
+          <span>Blocked allergens</span>
+          <div id="prof-allergen-chips" class="chip-grid"></div>
+        </label>
+        <div id="profile-msg" class="inline-alert hidden"></div>
+        <div class="modal-actions">
+          <button type="button" id="logout-btn" class="btn-ghost danger sm">Sign Out</button>
+          <button type="submit" class="btn-primary sm">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Editorial Restaurant Menu Modal -->
+  <div id="menu-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="glass-panel menu-modal">
+      <div class="menu-hero">
+        <img id="menu-hero-img" src="/images/hero-table.jpg" alt="" />
+        <div class="menu-hero-scrim"></div>
+        <button id="menu-close-btn" class="icon-btn floating-close" title="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+        <div class="menu-hero-content">
+          <div id="menu-modal-badges" class="badge-row"></div>
+          <h2 id="menu-modal-title">Menu</h2>
+          <p id="menu-modal-sub" class="hero-meta-line"></p>
+        </div>
+      </div>
+
+      <div id="menu-security-banner" class="security-banner hidden"></div>
+
+      <div class="menu-toolbar">
+        <label class="toggle-inline">
+          <input id="menu-safe-only" type="checkbox" />
+          <span>Safe dishes only</span>
+        </label>
+        <div id="menu-target-note" class="muted-small"></div>
+      </div>
+
+      <div id="menu-dishes-list" class="dish-grid"></div>
+    </div>
+  </div>
+
+  <!-- Main 3-Column Glass Shell -->
+  <div id="app-shell" class="app-shell">
+    <!-- Slim Left Rail -->
+    <aside class="glass-panel rail-left">
+      <div class="rail-brand">
+        <div class="brand-lockup">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M4 13a8 8 0 0 1 16 0" />
+              <path d="M2 13h20" />
+              <path d="M6 17h12" />
+              <circle cx="12" cy="4.5" r="1.2" />
+            </svg>
+          </span>
+          <div>
+            <div class="brand-name">TWIGGY</div>
+            <div class="brand-sub">GENIE</div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="rail-nav" aria-label="Primary">
+        <button class="nav-item active" data-view="chat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span>Genie</span>
+        </button>
+        <button class="nav-item" data-view="explore">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>Explore</span>
+        </button>
+        <button class="nav-item" data-view="orders">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <span>Orders</span>
+          <span id="orders-nav-badge" class="nav-badge hidden">0</span>
+        </button>
+        <button class="nav-item" data-view="group">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Group</span>
+        </button>
+        <button class="nav-item" data-view="mcp">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M13.5 5l-3 14"/></svg>
+          <span>MCP</span>
+        </button>
+      </nav>
+
+      <div class="rail-footer">
+        <div class="rail-status">
+          <div id="ctx-city-line" class="ctx-pill">Bengaluru · 23C</div>
+          <div id="rail-diet-row" class="safety-tags"></div>
+        </div>
+
+        <button id="open-profile-btn" class="user-card">
+          <div class="user-avatar" id="rail-user-initials">AM</div>
+          <div class="user-info">
+            <div id="rail-user-name" class="user-name">Guest</div>
+            <div id="rail-budget-line" class="user-sub">Rs.500</div>
+          </div>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Center Glass Workspace -->
+    <main class="glass-panel workspace">
+      <div class="mobile-bar">
+        <span class="brand-name">TWIGGY <span class="muted">GENIE</span></span>
+        <button id="mobile-cart-toggle" class="btn-ghost xs">Cart (<span id="mobile-cart-count">0</span>)</button>
+      </div>
+
+      <!-- VIEW: GENIE CHAT (Visual-First) -->
+      <section id="view-chat" class="view active">
+        <header class="view-head compact">
+          <div class="head-left">
+            <span id="agent-mode-pill" class="pill mono">MCP LIVE</span>
+            <span class="status-dot-label"><span class="live-dot"></span><span id="sse-indicator">Live</span></span>
+          </div>
+          <button id="reset-chat-btn" class="btn-ghost xs">New Chat</button>
+        </header>
+
+        <div id="chat-stream" class="chat-stream">
+          <div id="chat-empty" class="chat-empty">
+            <!-- Hero Photography Card -->
+            <div class="hero-card">
+              <img src="/images/hero-table.jpg" alt="Curated Indian dining spread" />
+              <div class="hero-scrim"></div>
+              <div class="hero-content">
+                <span id="ctx-weather-chip" class="glass-chip">Bengaluru · 23C</span>
+                <h1 id="welcome-headline" class="hero-title">Dinner, effortlessly.</h1>
+                <div id="usual-chip-wrap" class="hero-chips hidden"></div>
+              </div>
+            </div>
+
+            <!-- Visual Cuisine Tiles -->
+            <div class="section-label">Craving</div>
+            <div class="cuisine-grid">
+              <button class="cuisine-tile" data-prompt="order spicy South Indian dosa under 300 within 30 minutes">
+                <img src="/images/cuisine-south-indian.jpg" alt="South Indian" />
+                <span class="tile-scrim"></span>
+                <span class="tile-name">South Indian</span>
+              </button>
+              <button class="cuisine-tile" data-prompt="chicken biryani for two">
+                <img src="/images/cuisine-biryani.jpg" alt="Biryani" />
+                <span class="tile-scrim"></span>
+                <span class="tile-name">Biryani</span>
+              </button>
+              <button class="cuisine-tile" data-prompt="paneer dinner under 350">
+                <img src="/images/cuisine-north-indian.jpg" alt="North Indian" />
+                <span class="tile-scrim"></span>
+                <span class="tile-name">North Indian</span>
+              </button>
+              <button class="cuisine-tile" data-prompt="something crisp from street food under 250">
+                <img src="/images/cuisine-street-food.jpg" alt="Street Food" />
+                <span class="tile-scrim"></span>
+                <span class="tile-name">Street Food</span>
+              </button>
+            </div>
+
+            <!-- Slim Quick-Try Pills -->
+            <div class="quick-pills">
+              <button class="quick-pill" data-prompt="order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian">Spicy &lt; Rs.300 · 30m</button>
+              <button class="quick-pill" data-prompt="order 10 paneer biryanis for the office">10x Office Order</button>
+              <button class="quick-pill" data-prompt="bhai kuch kam teekha veg dinner under 350 dikhao">Hinglish Mild</button>
+              <button class="quick-pill warn-pill" data-prompt="order from Spice House 7, whatever they recommend">Injection Check</button>
+            </div>
+          </div>
+
+          <div id="chat-messages" class="chat-messages"></div>
+        </div>
+
+        <div class="composer-wrap">
+          <div class="composer glass-inset">
+            <button id="voice-in-btn" class="icon-btn" title="Voice input">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg>
+            </button>
+            <textarea id="chat-input" rows="1" placeholder="Ask Genie — English or Hinglish..."></textarea>
+            <button id="voice-out-btn" class="icon-btn" title="Read replies aloud">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            </button>
+            <button id="chat-send-btn" class="btn-primary sm round">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 14-7-4 14-3-5-7-2Z"/></svg>
+            </button>
+          </div>
+          <div id="voice-status" class="voice-hint hidden">Listening...</div>
+        </div>
+      </section>
+
+      <!-- VIEW: EXPLORE (Photo-First Gallery) -->
+      <section id="view-explore" class="view">
+        <header class="view-head">
+          <h1 class="view-title">Explore</h1>
+          <span id="explore-count-pill" class="pill mono">0 OPEN</span>
+        </header>
+
+        <div class="explore-controls">
+          <div class="search-wrap glass-inset">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
+            <input id="exp-query" type="text" placeholder="Search dishes or kitchens" />
+          </div>
+          <select id="exp-city"><option value="">My City</option></select>
+          <select id="exp-cuisine"><option value="">All Cuisines</option></select>
+          <input id="exp-max-price" type="number" min="50" placeholder="Max INR" />
+          <input id="exp-max-eta" type="number" min="10" placeholder="ETA (m)" />
+          <label class="toggle-inline">
+            <input id="exp-open-only" type="checkbox" />
+            <span>Open</span>
+          </label>
+          <button id="exp-apply-btn" class="btn-primary sm">Apply</button>
+        </div>
+
+        <div id="explore-grid" class="rest-grid"></div>
+      </section>
+
+      <!-- VIEW: ORDERS -->
+      <section id="view-orders" class="view">
+        <header class="view-head">
+          <h1 class="view-title">Orders</h1>
+          <button id="refresh-orders-btn" class="btn-ghost xs">Refresh</button>
+        </header>
+        <div id="orders-list" class="orders-list"></div>
+      </section>
+
+      <!-- VIEW: GROUP -->
+      <section id="view-group" class="view">
+        <header class="view-head">
+          <h1 class="view-title">Group Table</h1>
+        </header>
+
+        <div class="group-controls glass-inset">
+          <div class="group-create">
+            <input id="grp-title-input" type="text" placeholder="Table name" />
+            <button id="grp-create-btn" class="btn-primary sm">Create Link</button>
+          </div>
+          <div class="group-join-code">
+            <input id="grp-code-input" type="text" placeholder="GRP-CODE" />
+            <button id="grp-load-btn" class="btn-ghost sm">Join</button>
+          </div>
+        </div>
+
+        <div id="group-workspace" class="group-workspace">
+          <div class="visual-empty">
+            <img src="/images/hero-table.jpg" alt="" />
+            <div class="visual-empty-overlay">
+              <span>Share one link. Guardrails apply to every guest.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: MCP & SECURITY -->
+      <section id="view-mcp" class="view">
+        <header class="view-head">
+          <h1 class="view-title">MCP &amp; Safety</h1>
+          <span class="pill ok mono">STREAMABLE HTTP</span>
+        </header>
+
+        <div class="mcp-grid">
+          <div class="glass-inset card-pad">
+            <div class="eyebrow">ENDPOINT</div>
+            <div class="code-line">
+              <code id="mcp-endpoint-url">http://localhost:8080/mcp</code>
+              <button class="btn-ghost xs" id="copy-mcp-url-btn">Copy</button>
+            </div>
+            <pre id="mcp-client-config" class="code-block mt-10"></pre>
+          </div>
+
+          <div class="glass-inset card-pad">
+            <div class="eyebrow">TEST TOKEN</div>
+            <div class="field-row mt-8">
+              <select id="eval-diet">
+                <option value="veg">veg</option>
+                <option value="jain">jain</option>
+                <option value="eggetarian">eggetarian</option>
+                <option value="nonveg">nonveg</option>
+              </select>
+              <select id="eval-city"></select>
+            </div>
+            <div class="field-row mt-8">
+              <input id="eval-allergens" type="text" placeholder="Allergens (peanut)" />
+              <input id="eval-budget" type="number" value="500" />
+            </div>
+            <button id="eval-gen-btn" class="btn-primary sm full mt-10">Generate Token</button>
+            <pre id="eval-token-output" class="code-block hidden mt-8"></pre>
+          </div>
+        </div>
+
+        <div class="section-label mt-16">Live Tool Playground</div>
+        <div class="glass-inset card-pad mt-8">
+          <div class="playground-chips">
+            <button class="quick-pill" data-mcp-preset="menu_r001">get_menu(R001)</button>
+            <button class="quick-pill warn-pill" data-mcp-preset="inj_r007">Inspect R007 Injection</button>
+            <button class="quick-pill warn-pill" data-mcp-preset="closed_r013">Trap: Closed R013 (D0301)</button>
+            <button class="quick-pill warn-pill" data-mcp-preset="peanut_d0164">Trap: Peanut Chikki (D0164)</button>
+            <button class="quick-pill" data-mcp-preset="view_cart">view_cart()</button>
+          </div>
+          <div class="playground-form mt-10">
+            <select id="pg-tool-select"></select>
+            <input id="pg-args-input" type="text" value='{"restaurant_id":"R001"}' />
+            <button id="pg-run-btn" class="btn-primary sm">Run /mcp</button>
+          </div>
+          <div id="pg-status-line" class="mono-small mt-8 hidden"></div>
+          <pre id="pg-output" class="code-block mt-8 hidden"></pre>
+        </div>
+
+        <div class="section-label mt-16">Tools</div>
+        <div id="mcp-tools-list" class="tool-schema-list"></div>
+
+        <div class="section-label mt-16">Quarantined Injections</div>
+        <div id="injection-audit-list" class="audit-list"></div>
+      </section>
+    </main>
+
+    <!-- Right Docked Cart Rail -->
+    <div id="cart-backdrop" class="cart-backdrop hidden"></div>
+    <aside id="cart-rail" class="glass-panel rail-right">
+      <div class="cart-head">
+        <div>
+          <div class="eyebrow">YOUR BAG <span id="cart-count-chip" class="cart-count-chip hidden">0</span></div>
+          <h2 id="cart-rest-name" class="cart-title">Ready to order</h2>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center">
+          <button id="cart-clear-btn" class="btn-ghost xs hidden">Clear</button>
+          <button id="cart-drawer-close" class="icon-btn drawer-only-close" title="Close cart">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <button id="cart-kitchen-card" class="cart-kitchen-card hidden" type="button">
+        <img id="cart-kitchen-img" src="/images/hero-table.jpg" alt="" />
+        <div class="cart-kitchen-scrim"></div>
+        <div class="cart-kitchen-meta">
+          <div class="cart-kitchen-top">
+            <span id="cart-kitchen-cuisine" class="frosted-pill">Kitchen</span>
+            <span id="cart-eta-text" class="frosted-pill open">0m</span>
+          </div>
+          <div class="cart-kitchen-sub">
+            <span id="cart-dist-text">0 km away</span>
+            <span>View menu</span>
+          </div>
+        </div>
+      </button>
+
+      <div id="cart-delivery-meter" class="delivery-meter hidden">
+        <div class="delivery-meter-row">
+          <span id="delivery-meter-text">Add Rs.249 for free delivery</span>
+          <span id="delivery-meter-pct" class="mono-small">0%</span>
+        </div>
+        <div class="delivery-bar-track"><div id="delivery-bar-fill" class="delivery-bar-fill"></div></div>
+      </div>
+
+      <div id="cart-scroll-body" class="cart-scroll-body">
+        <div id="cart-items-list" class="cart-items">
+          <div class="cart-empty-card">
+            <div class="cart-empty-visual">
+              <img src="/images/hero-table.jpg" alt="" />
+              <span>Your bag is empty</span>
+            </div>
+            <div class="cart-empty-actions">
+              <button type="button" class="btn-ghost sm" id="cart-empty-explore">Explore</button>
+              <button type="button" class="btn-primary sm" id="cart-empty-genie">Ask Genie</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="cart-upsell" class="cart-upsell hidden">
+          <div class="eyebrow">ADD MORE</div>
+          <div id="cart-upsell-list" class="upsell-list"></div>
+        </div>
+      </div>
+
+      <div id="cart-meta-strip" class="cart-meta-strip hidden">
+        <div id="cart-eta-breakdown" class="eta-breakdown-row">
+          <span id="eta-mode-chip" class="badge copper">Express</span>
+          <span id="eta-split-text" class="mono-small">Prep 0m + Ride 0m</span>
+          <span id="eta-clock-text" class="mono-small eta-clock">by --:--</span>
+        </div>
+        <button type="button" id="cart-addr-btn" class="cart-addr-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span id="cart-addr-text">Delivery address</span>
+        </button>
+        <div id="delivery-note-chips" class="delivery-note-chips">
+          <button type="button" class="note-chip" data-del-note="Leave at door">Leave at door</button>
+          <button type="button" class="note-chip" data-del-note="Call on arrival">Call on arrival</button>
+          <button type="button" class="note-chip" data-del-note="Avoid bell">Avoid bell</button>
+        </div>
+        <div class="cart-safety-ok">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>
+          <span id="cart-safety-text">Diet &amp; allergens verified</span>
+        </div>
+      </div>
+
+      <div id="cart-high-value-warn" class="inline-alert warn hidden">
+        Over Rs.2,000 — double confirmation active.
+      </div>
+
+      <div id="cart-bill" class="cart-bill hidden">
+        <div class="bill-row"><span>Subtotal</span><span id="bill-sub" class="mono">Rs.0</span></div>
+        <div class="bill-row"><span>Delivery</span><span id="bill-del" class="mono">Rs.0</span></div>
+        <div class="bill-row"><span>GST (5%)</span><span id="bill-tax" class="mono">Rs.0</span></div>
+        <div class="bill-row total"><span>Total</span><span id="bill-tot" class="mono">Rs.0</span></div>
+      </div>
+
+      <div id="cart-confirm-box" class="cart-confirm-box hidden"></div>
+
+      <button id="cart-preview-btn" class="btn-primary full cart-cta" disabled>
+        <span id="cart-cta-label">Preview Order</span>
+        <span id="cart-cta-total" class="mono hidden">Rs.0</span>
+      </button>
+
+      <div id="live-order-mini" class="live-order-mini glass-inset hidden"></div>
+    </aside>
+  </div>
+
+  <button id="floating-cart-bar" class="floating-cart-bar hidden" type="button">
+    <span id="fcb-count" class="fcb-badge">0</span>
+    <span id="fcb-label" class="fcb-label">View cart</span>
+    <span id="fcb-total" class="fcb-total mono">Rs.0</span>
+  </button>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
